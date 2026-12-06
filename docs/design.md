@@ -73,6 +73,8 @@ passo-deck/
   docs/        this design, parts log
 ```
 
+`deck-cyd` is **excluded** from the root Cargo workspace. It builds only for the ESP32 (target `xtensa-esp32-espidf`, `esp` toolchain), so it has its own `rust-toolchain.toml` and `.cargo/config.toml`, and uses `deck-core` through a path dependency. That keeps `cargo test` at the repo root a plain PC build of `deck-core`. (Changed 2026-12-07 from "one workspace with both crates", which would make every root `cargo test` try to build the firmware for the PC.)
+
 ### First milestone: the Bluetooth test
 
 Week 1 is a single program: connect to the ELM327 over Bluetooth Classic (SPP) from Rust, send `ATZ`, and receive `ELM327 v…`. `esp-idf-svc` has an SPP module but no published examples, so this is the riskiest step. **Fallback** if it fails after about two weeks: switch to a **Wi-Fi ELM327** (plain TCP, well supported in Rust). The board and language stay the same.

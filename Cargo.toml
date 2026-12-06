@@ -1,0 +1,6 @@
+[workspace]
+# deck-cyd builds only for the ESP32 (Xtensa) with the `esp` toolchain, so it is
+# kept out of the workspace; `cargo test` here runs the host-testable crates only.
+members = ["deck-core"]
+exclude = ["deck-cyd"]
+resolver = "2"

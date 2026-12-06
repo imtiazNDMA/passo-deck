@@ -1,0 +1,8 @@
+[package]
+name = "deck-core"
+version = "0.1.0"
+edition = "2021"
+description = "Hardware-free core of the Passo Deck: OBD-II request/response decoding"
+license = "MIT OR Apache-2.0"
+
+[dependencies]

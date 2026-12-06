@@ -1,0 +1,2 @@
+obd               # python-OBD: probe the car's ECU from the laptop
+ELM327-emulator   # fake ELM327 + car for desk development

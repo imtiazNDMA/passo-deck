@@ -1,0 +1,9 @@
+target/
+.embuild/
+.venv/
+__pycache__/
+
+# Real drive logs stay private (design: only example logs are published).
+logs/
+*.csv
+!examples/**/*.csv

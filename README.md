@@ -11,6 +11,15 @@ Later phases: hidden Toyota values (CVT temperature), parking sensors, 360° cam
 - [Design](docs/design.md): decisions, rules and phase plan
 - [Parts log](docs/parts-log.md): what was bought, where, for how much
 
+## Building
+
+| What | Needs | Command |
+|------|-------|---------|
+| Test the core logic on a PC | Rust (`rustup`) | `cargo test` (repo root) |
+| Build and flash the firmware | `espup install`, `cargo install ldproxy espflash` | `cd deck-cyd` then `cargo run --release` |
+
+The first firmware build downloads ESP-IDF (several GB) and takes a while.
+
 ## Licence
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT licence](LICENSE-MIT), at your option.

@@ -1,0 +1,25 @@
+[package]
+name = "deck-cyd"
+version = "0.1.0"
+edition = "2021"
+description = "Passo Deck firmware for the Cheap Yellow Display (ESP32-2432S028R)"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "deck-cyd"
+harness = false # no test harness on the ESP32; logic is tested in deck-core
+
+[dependencies]
+deck-core = { path = "../deck-core" }
+esp-idf-svc = "0.52"
+log = "0.4"
+
+[build-dependencies]
+embuild = "0.33"
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true    # symbols are fine; they are not flashed
+opt-level = "z" # keep debug builds small enough for the flash
